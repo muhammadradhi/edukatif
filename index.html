@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduInklusif - Platform Edukasi Untuk Semua</title>
+    <link rel="stylesheet" href="desain.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Edu<span class="highlight">Inklusif</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="nav-link active" data-page="home" onclick="showPage('home')"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="#" class="nav-link" data-page="courses" onclick="showPage('courses')"><i class="fas fa-book-open"></i> Kursus</a></li>
+                <li><a href="#" class="nav-link" data-page="dashboard" onclick="showPage('dashboard')"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-page="community" onclick="showPage('community')"><i class="fas fa-users"></i> Komunitas</a></li>
+                <li><a href="#" class="nav-link" data-page="about" onclick="showPage('about')"><i class="fas fa-info-circle"></i> Tentang</a></li>
+                <li><a href="#" class="nav-link" data-page="contact" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Kontak</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-search" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+                <button class="btn-notif" onclick="toggleNotif()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notif-badge">3</span>
+                </button>
+                <button class="btn-login" onclick="showPage('dashboard')"><i class="fas fa-user"></i> Masuk</button>
+                <button class="hamburger" onclick="toggleMenu()">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari kursus, topik, atau materi..." onkeyup="handleSearch(event)">
+            <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+            <button class="close-search" onclick="toggleSearch()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notif-panel" id="notifPanel">
+        <h3><i class="fas fa-bell"></i> Notifikasi</h3>
+        <div class="notif-item unread">
+            <i class="fas fa-book-reader"></i>
+            <div>
+                <p><strong>Kursus Baru!</strong> Matematika Dasar telah ditambahkan</p>
+                <small>2 menit lalu</small>
+            </div>
+        </div>
+        <div class="notif-item unread">
+            <i class="fas fa-trophy"></i>
+            <div>
+                <p><strong>Selamat!</strong> Anda mendapat badge "Rajin Belajar"</p>
+                <small>1 jam lalu</small>
+            </div>
+        </div>
+        <div class="notif-item">
+            <i class="fas fa-comment"></i>
+            <div>
+                <p><strong>Budi</strong> membalas komentar Anda di forum</p>
+                <small>3 jam lalu</small>
+            </div>
+        </div>
+        <div class="notif-item">
+            <i class="fas fa-star"></i>
+            <div>
+                <p><strong>Reminder:</strong> Tugas Fisika dikumpulkan besok!</p>
+                <small>5 jam lalu</small>
+            </div>
+        </div>
+        <button class="btn-mark-all" onclick="markAllRead()">Tandai Semua Dibaca</button>
+    </div>
+
+    <!-- ==================== PAGE: HOME ==================== -->
+    <main class="page active" id="page-home">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-particles" id="particles"></div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="hero-badge">🌟 Platform #1 Edukasi Inklusif Indonesia</span>
+                    <h1>Belajar Tanpa <span class="gradient-text">Batas</span> Untuk <span class="gradient-text">Semua</span></h1>
+                    <p>Platform edukasi yang dirancang untuk semua kalangan. Akses materi berkualitas, ikuti kursus interaktif, dan berkembang bersama komunitas belajar yang inklusif.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showPage('courses')">
+                            <i class="fas fa-rocket"></i> Mulai Belajar Gratis
+                        </button>
+                        <button class="btn btn-outline" onclick="showPage('about')">
+                            <i class="fas fa-play-circle"></i> Lihat Demo
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number" data-target="15000">0</span>+
+                            <span class="stat-label">Siswa Aktif</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="500">0</span>+
+                            <span class="stat-label">Kursus</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="200">0</span>+
+                            <span class="stat-label">Pengajar</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="98">0</span>%
+                            <span class="stat-label">Puas</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card card-1">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>Pemrograman</span>
+                    </div>
+                    <div class="hero-card card-2">
+                        <i class="fas fa-calculator"></i>
+                        <span>Matematika</span>
+                    </div>
+                    <div class="hero-card card-3">
+                        <i class="fas fa-flask"></i>
+                        <span>Sains</span>
+                    </div>
+                    <div class="hero-card card-4">
+                        <i class="fas fa-palette"></i>
+                        <span>Desain</span>
+                    </div>
+                    <div class="hero-card card-5">
+                        <i class="fas fa-language"></i>
+                        <span>Bahasa</span>
+                    </div>
+                    <div class="hero-circle">
+                        <div class="orbit orbit-1"><i class="fas fa-star"></i></div>
+                        <div class="orbit orbit-2"><i class="fas fa-heart"></i></div>
+                        <div class="orbit orbit-3"><i class="fas fa-bolt"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-wave">
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                    <path fill="#f8f9ff" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,69.3C960,85,1056,107,1152,106.7C1248,107,1344,85,1392,74.7L1440,64L1440,120L0,120Z"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">✨ Kenapa Pilih Kami</span>
+                    <h2>Fitur Unggulan Platform</h2>
+                    <p>Semua yang kamu butuhkan untuk belajar ada di sini</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="showPage('courses')">
+                        <div class="feature-icon icon-blue">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>500+ Kursus</h3>
+                        <p>Berbagai materi dari SD hingga perguruan tinggi, semua tersedia gratis.</p>
+                        <a href="#" class="feature-link" onclick="showPage('courses')">Jelajahi Kursus <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="feature-card" onclick="showPage('dashboard')">
+                        <div class="feature-icon icon-orange">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Progress Tracking</h3>
+                        <p>Pantau perkembangan belajarmu dengan dashboard interaktif.</p>
+                        <a href="#" class="feature-link" onclick="showPage('dashboard')">Lihat Dashboard <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="feature-card" onclick="showPage('community')">
+                        <div class="feature-icon icon-green">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Komunitas Aktif</h3>
+                        <p>Diskusi, tanya jawab, dan berbagi ilmu dengan sesama pelajar.</p>
+                        <a href="#" class="feature-link" onclick="showPage('community')">Gabung Komunitas <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon icon-purple">
+                            <i class="fas fa-universal-access"></i>
+                        </div>
+                        <h3>Aksesibilitas</h3>
+                        <p>Dirancang ramah untuk semua, termasuk penyandang disabilitas.</p>
+                        <span class="feature-link">Ramah Disabilitas <i class="fas fa-check-circle"></i></span>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon icon-red">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Multi Platform</h3>
+                        <p>Akses dari mana saja, kapan saja melalui HP, tablet, atau laptop.</p>
+                        <span class="feature-link">Semua Perangkat <i class="fas fa-check-circle"></i></span>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon icon-teal">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3>Sertifikat</h3>
+                        <p>Dapatkan sertifikat resmi setelah menyelesaikan kursus.</p>
+                        <span class="feature-link">Terverifikasi <i class="fas fa-check-circle"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Courses Preview -->
+        <section class="popular-courses section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">🔥 Paling Populer</span>
+                    <h2>Kursus Trending Minggu Ini</h2>
+                    <p>Kursus yang paling banyak diminati pelajar</p>
+                </div>
+                <div class="courses-preview-grid">
+                    <div class="course-preview-card">
+                        <div class="course-thumb" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <i class="fas fa-code"></i>
+                            <span class="course-level">Pemula</span>
+                        </div>
+                        <div class="course-info">
+                            <h3>Pemrograman Web Dasar</h3>
+                            <p>Belajar HTML, CSS, dan JavaScript dari nol</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-user"></i> 2.4k siswa</span>
+                                <span><i class="fas fa-star"></i> 4.8</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary" onclick="showPage('courses')">Ikuti Kursus</button>
+                        </div>
+                    </div>
+                    <div class="course-preview-card">
+                        <div class="course-thumb" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            <i class="fas fa-paint-brush"></i>
+                            <span class="course-level">Menengah</span>
+                        </div>
+                        <div class="course-info">
+                            <h3>Desain Grafis untuk Pemula</h3>
+                            <p>Kuasai Canva, Figma, dan prinsip desain</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-user"></i> 1.8k siswa</span>
+                                <span><i class="fas fa-star"></i> 4.9</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary" onclick="showPage('courses')">Ikuti Kursus</button>
+                        </div>
+                    </div>
+                    <div class="course-preview-card">
+                        <div class="course-thumb" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                            <i class="fas fa-calculator"></i>
+                            <span class="course-level">Semua Level</span>
+                        </div>
+                        <div class="course-info">
+                            <h3>Matematika SMP Lengkap</h3>
+                            <p>Aljabar, geometri, statistika, dan lainnya</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-user"></i> 3.1k siswa</span>
+                                <span><i class="fas fa-star"></i> 4.7</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary" onclick="showPage('courses')">Ikuti Kursus</button>
+                        </div>
+                    </div>
+                    <div class="course-preview-card">
+                        <div class="course-thumb" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                            <i class="fas fa-language"></i>
+                            <span class="course-level">Pemula</span>
+                        </div>
+                        <div class="course-info">
+                            <h3>Bahasa Inggris Conversational</h3>
+                            <p>Kuasai percakapan bahasa Inggris sehari-hari</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-user"></i> 4.2k siswa</span>
+                                <span><i class="fas fa-star"></i> 4.9</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary" onclick="showPage('courses')">Ikuti Kursus</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-center">
+                    <button class="btn btn-primary btn-lg" onclick="showPage('courses')">
+                        <i class="fas fa-th-large"></i> Lihat Semua Kursus
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">💬 Testimoni</span>
+                    <h2>Apa Kata Mereka?</h2>
+                    <p>Cerita sukses dari pelajar di seluruh Indonesia</p>
+                </div>
+                <div class="testimonials-slider" id="testimonialSlider">
+                    <div class="testimonial-card active">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>"Platform ini benar-benar mengubah cara saya belajar. Materinya mudah dipahami dan gratis! Sekarang saya bisa coding website sendiri."</p>
+                            <h4>Rina Sari</h4>
+                            <span>Mahasiswa, Universitas Indonesia</span>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>"Sebagai penyandang tunanetra, saya sangat terbantu dengan fitur screen reader dan materi audio. Terima kasih EduInklusif!"</p>
+                            <h4>Ahmad Fauzi</h4>
+                            <span>Siswa SMA, Bandung</span>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>"Komunitasnya sangat supportif! Saya bisa bertanya kapan saja dan selalu ada yang membantu. Belajar jadi tidak membosankan."</p>
+                            <h4>Dewi Lestari</h4>
+                            <span>Guru, SMP Negeri 1 Surabaya</span>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-dots">
+                    <span class="dot active" onclick="goToTestimonial(0)"></span>
+                    <span class="dot" onclick="goToTestimonial(1)"></span>
+                    <span class="dot" onclick="goToTestimonial(2)"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Siap Memulai Perjalanan Belajarmu?</h2>
+                    <p>Bergabung dengan 15.000+ pelajar lainnya dan raih mimpimu sekarang!</p>
+                    <div class="cta-buttons">
+                        <button class="btn btn-white" onclick="showPage('courses')"><i class="fas fa-rocket"></i> Daftar Gratis Sekarang</button>
+                        <button class="btn btn-outline-white" onclick="showPage('contact')"><i class="fas fa-phone"></i> Hubungi Kami</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PAGE: COURSES ==================== -->
+    <main class="page" id="page-courses">
+        <section class="page-hero">
+            <div class="container">
+                <h1><i class="fas fa-book-open"></i> Jelajahi Kursus</h1>
+                <p>Temukan kursus yang sesuai dengan minat dan kebutuhanmu</p>
+                <div class="breadcrumb">
+                    <a href="#" onclick="showPage('home')">Beranda</a>
+                    <span>/</span>
+                    <span>Kursus</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="courses-section section-padding">
+            <div class="container">
+                <!-- Filter & Search -->
+                <div class="courses-toolbar">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" onclick="filterCourses('all', this)">Semua</button>
+                        <button class="filter-tab" onclick="filterCourses('programming', this)">💻 Programming</button>
+                        <button class="filter-tab" onclick="filterCourses('design', this)">🎨 Desain</button>
+                        <button class="filter-tab" onclick="filterCourses('math', this)">📐 Matematika</button>
+                        <button class="filter-tab" onclick="filterCourses('language', this)">🌍 Bahasa</button>
+                        <button class="filter-tab" onclick="filterCourses('science', this)">🔬 Sains</button>
+                    </div>
+                    <div class="search-courses">
+                        <input type="text" id="courseSearch" placeholder="Cari kursus..." onkeyup="searchCourses()">
+                        <button onclick="searchCourses()"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Courses will be generated by JS -->
+                </div>
+
+                <div class="pagination">
+                    <button class="btn btn-outline" onclick="changePage(-1)" id="prevPage"><i class="fas fa-chevron-left"></i> Prev</button>
+                    <div class="page-numbers" id="pageNumbers"></div>
+                    <button class="btn btn-outline" onclick="changePage(1)" id="nextPage">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PAGE: DASHBOARD ==================== -->
+    <main class="page" id="page-dashboard">
+        <section class="page-hero dashboard-hero">
+            <div class="container">
+                <div class="dashboard-welcome">
+                    <div class="welcome-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="welcome-text">
+                        <h1>Selamat Datang, Pelajar! 👋</h1>
+                        <p>Kamu sudah belajar selama <strong>14 hari berturut-turut</strong>. Luar biasa!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section section-padding">
+            <div class="container">
+                <!-- Stats Cards -->
+                <div class="dashboard-stats">
+                    <div class="dash-stat">
+                        <div class="dash-stat-icon icon-blue"><i class="fas fa-book"></i></div>
+                        <div class="dash-stat-info">
+                            <span class="dash-stat-number">12</span>
+                            <span class="dash-stat-label">Kursus Diikuti</span>
+                        </div>
+                    </div>
+                    <div class="dash-stat">
+                        <div class="dash-stat-icon icon-orange"><i class="fas fa-clock"></i></div>
+                        <div class="dash-stat-info">
+                            <span class="dash-stat-number">86</span>
+                            <span class="dash-stat-label">Jam Belajar</span>
+                        </div>
+                    </div>
+                    <div class="dash-stat">
+                        <div class="dash-stat-icon icon-green"><i class="fas fa-check-circle"></i></div>
+                        <div class="dash-stat-info">
+                            <span class="dash-stat-number">47</span>
+                            <span class="dash-stat-label">Tugas Selesai</span>
+                        </div>
+                    </div>
+                    <div class="dash-stat">
+                        <div class="dash-stat-icon icon-purple"><i class="fas fa-trophy"></i></div>
+                        <div class="dash-stat-info">
+                            <span class="dash-stat-number">8</span>
+                            <span class="dash-stat-label">Sertifikat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Progress Chart -->
+                    <div class="dash-card">
+                        <h3><i class="fas fa-chart-bar"></i> Progres Mingguan</h3>
+                        <div class="chart-container">
+                            <div class="bar-chart">
+                                <div class="bar" style="height: 60%;" data-label="Sen">60%</div>
+                                <div class="bar" style="height: 85%;" data-label="Sel">85%</div>
+                                <div class="bar" style="height: 45%;" data-label="Rab">45%</div>
+                                <div class="bar" style="height: 90%;" data-label="Kam">90%</div>
+                                <div class="bar" style="height: 70%;" data-label="Jum">70%</div>
+                                <div class="bar" style="height: 95%;" data-label="Sab">95%</div>
+                                <div class="bar active" style="height: 80%;" data-label="Min">80%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Current Courses -->
+                    <div class="dash-card">
+                        <h3><i class="fas fa-book-reader"></i> Kursus Saat Ini</h3>
+                        <div class="current-courses">
+                            <div class="current-course">
+                                <div class="cc-info">
+                                    <h4>Pemrograman Web</h4>
+                                    <span>12 dari 20 modul</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%;">60%</div>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="showPage('courses')">Lanjutkan</button>
+                            </div>
+                            <div class="current-course">
+                                <div class="cc-info">
+                                    <h4>Matematika SMP</h4>
+                                    <span>8 dari 15 modul</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 53%;">53%</div>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="showPage('courses')">Lanjutkan</button>
+                            </div>
+                            <div class="current-course">
+                                <div class="cc-info">
+                                    <h4>Desain Grafis</h4>
+                                    <span>3 dari 10 modul</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 30%;">30%</div>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="showPage('courses')">Lanjutkan</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Tasks -->
+                    <div class="dash-card">
+                        <h3><i class="fas fa-tasks"></i> Tugas Mendatang</h3>
+                        <div class="task-list">
+                            <div class="task-item urgent">
+                                <input type="checkbox" class="task-check" onchange="toggleTask(this)">
+                                <div class="task-info">
+                                    <h4>Quiz HTML & CSS</h4>
+                                    <span><i class="fas fa-clock"></i> Deadline: Besok, 23:59</span>
+                                </div>
+                                <span class="task-badge urgent">Mendesak</span>
+                            </div>
+                            <div class="task-item">
+                                <input type="checkbox" class="task-check" onchange="toggleTask(this)">
+                                <div class="task-info">
+                                    <h4>Essay Matematika Bab 5</h4>
+                                    <span><i class="fas fa-clock"></i> Deadline: 3 hari lagi</span>
+                                </div>
+                                <span class="task-badge normal">Normal</span>
+                            </div>
+                            <div class="task-item">
+                                <input type="checkbox" class="task-check" onchange="toggleTask(this)">
+                                <div class="task-info">
+                                    <h4>Proyek Desain Poster</h4>
+                                    <span><i class="fas fa-clock"></i> Deadline: 5 hari lagi</span>
+                                </div>
+                                <span class="task-badge normal">Normal</span>
+                            </div>
+                            <div class="task-item">
+                                <input type="checkbox" class="task-check" onchange="toggleTask(this)">
+                                <div class="task-info">
+                                    <h4>Latihan Bahasa Inggris</h4>
+                                    <span><i class="fas fa-clock"></i> Deadline: 1 minggu lagi</span>
+                                </div>
+                                <span class="task-badge normal">Normal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="dash-card">
+                        <h3><i class="fas fa-medal"></i> Pencapaian</h3>
+                        <div class="achievements-grid">
+                            <div class="achievement unlocked">
+                                <i class="fas fa-fire"></i>
+                                <span>7 Hari Streak</span>
+                            </div>
+                            <div class="achievement unlocked">
+                                <i class="fas fa-book-reader"></i>
+                                <span>10 Kursus</span>
+                            </div>
+                            <div class="achievement unlocked">
+                                <i class="fas fa-star"></i>
+                                <span>Top 10%</span>
+                            </div>
+                            <div class="achievement unlocked">
+                                <i class="fas fa-trophy"></i>
+                                <span>Rajin Belajar</span>
+                            </div>
+                            <div class="achievement locked">
+                                <i class="fas fa-crown"></i>
+                                <span>50 Kursus</span>
+                            </div>
+                            <div class="achievement locked">
+                                <i class="fas fa-gem"></i>
+                                <span>Master</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PAGE: COMMUNITY ==================== -->
+    <main class="page" id="page-community">
+        <section class="page-hero">
+            <div class="container">
+                <h1><i class="fas fa-users"></i> Komunitas Belajar</h1>
+                <p>Diskusi, berbagi, dan belajar bersama sesama pelajar</p>
+                <div class="breadcrumb">
+                    <a href="#" onclick="showPage('home')">Beranda</a>
+                    <span>/</span>
+                    <span>Komunitas</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="community-section section-padding">
+            <div class="container">
+                <div class="community-layout">
+                    <!-- Sidebar -->
+                    <aside class="community-sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-hashtag"></i> Kategori Forum</h3>
+                            <ul class="category-list">
+                                <li class="active" onclick="filterForum('all', this)"><i class="fas fa-globe"></i> Semua Topik <span class="count">128</span></li>
+                                <li onclick="filterForum('programming', this)"><i class="fas fa-code"></i> Programming <span class="count">45</span></li>
+                                <li onclick="filterForum('math', this)"><i class="fas fa-calculator"></i> Matematika <span class="count">32</span></li>
+                                <li onclick="filterForum('design', this)"><i class="fas fa-palette"></i> Desain <span class="count">21</span></li>
+                                <li onclick="filterForum('general', this)"><i class="fas fa-comments"></i> Umum <span class="count">30</span></li>
+                            </ul>
+                        </div>
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-user-friends"></i> Top Kontributor</h3>
+                            <div class="top-users">
+                                <div class="top-user">
+                                    <div class="top-avatar"><i class="fas fa-user"></i></div>
+                                    <div class="top-info">
+                                        <h4>Rina Sari</h4>
+                                        <span>1,240 poin</span>
+                                    </div>
+                                    <i class="fas fa-crown gold"></i>
+                                </div>
+                                <div class="top-user">
+                                    <div class="top-avatar"><i class="fas fa-user"></i></div>
+                                    <div class="top-info">
+                                        <h4>Budi Santoso</h4>
+                                        <span>980 poin</span>
+                                    </div>
+                                    <i class="fas fa-medal silver"></i>
+                                </div>
+                                <div class="top-user">
+                                    <div class="top-avatar"><i class="fas fa-user"></i></div>
+                                    <div class="top-info">
+                                        <h4>Dewi Lestari</h4>
+                                        <span>856 poin</span>
+                                    </div>
+                                    <i class="fas fa-medal bronze"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Forum Posts -->
+                    <div class="forum-content">
+                        <div class="forum-header">
+                            <h3>Diskusi Terbaru</h3>
+                            <button class="btn btn-primary" onclick="openNewPost()"><i class="fas fa-plus"></i> Buat Postingan</button>
+                        </div>
+
+                        <div class="forum-posts" id="forumPosts">
+                            <div class="forum-post" data-category="programming">
+                                <div class="post-avatar"><i class="fas fa-user"></i></div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <h4>Ahmad Fauzi <span class="post-time">2 jam lalu</span></h4>
+                                        <span class="post-tag programming">Programming</span>
+                                    </div>
+                                    <h3 class="post-title">Tips belajar JavaScript untuk pemula?</h3>
+                                    <p class="post-excerpt">Saya baru mulai belajar JavaScript dan merasa agak kewalahan. Ada yang punya tips atau roadmap belajar JS yang efektif?</p>
+                                    <div class="post-actions">
+                                        <button class="post-action" onclick="likePost(this)"><i class="far fa-heart"></i> <span>24</span></button>
+                                        <button class="post-action" onclick="openReply(this)"><i class="far fa-comment"></i> <span>12</span></button>
+                                        <button class="post-action" onclick="bookmarkPost(this)"><i class="far fa-bookmark"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="forum-post" data-category="math">
+                                <div class="post-avatar"><i class="fas fa-user"></i></div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <h4>Siti Nurhaliza <span class="post-time">5 jam lalu</span></h4>
+                                        <span class="post-tag math">Matematika</span>
+                                    </div>
+                                    <h3 class="post-title">Cara mudah memahami trigonometri</h3>
+                                    <p class="post-excerpt">Saya punya trik sederhana untuk mengingat rumus trigonometri. Siapa yang mau belajar bareng?</p>
+                                    <div class="post-actions">
+                                        <button class="post-action" onclick="likePost(this)"><i class="far fa-heart"></i> <span>45</span></button>
+                                        <button class="post-action" onclick="openReply(this)"><i class="far fa-comment"></i> <span>28</span></button>
+                                        <button class="post-action" onclick="bookmarkPost(this)"><i class="far fa-bookmark"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="forum-post" data-category="design">
+                                <div class="post-avatar"><i class="fas fa-user"></i></div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <h4>Rina Sari <span class="post-time">1 hari lalu</span></h4>
+                                        <span class="post-tag design">Desain</span>
+                                    </div>
+                                    <h3 class="post-title">Review kursus Desain Grafis - Sangat recommended!</h3>
+                                    <p class="post-excerpt">Baru selesai kursus Desain Grafis dan hasilnya luar biasa. Materinya lengkap dan pengajarnya sangat jelas.</p>
+                                    <div class="post-actions">
+                                        <button class="post-action" onclick="likePost(this)"><i class="far fa-heart"></i> <span>67</span></button>
+                                        <button class="post-action" onclick="openReply(this)"><i class="far fa-comment"></i> <span>34</span></button>
+                                        <button class="post-action" onclick="bookmarkPost(this)"><i class="far fa-bookmark"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="forum-post" data-category="general">
+                                <div class="post-avatar"><i class="fas fa-user"></i></div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <h4>Budi Santoso <span class="post-time">2 hari lalu</span></h4>
+                                        <span class="post-tag general">Umum</span>
+                                    </div>
+                                    <h3 class="post-title">Study group untuk persiapan UTS yuk!</h3>
+                                    <p class="post-excerpt">Ada yang mau join study group online? Kita bisa belajar bareng via video call. Materi: Matematika & Fisika.</p>
+                                    <div class="post-actions">
+                                        <button class="post-action" onclick="likePost(this)"><i class="far fa-heart"></i> <span>89</span></button>
+                                        <button class="post-action" onclick="openReply(this)"><i class="far fa-comment"></i> <span>56</span></button>
+                                        <button class="post-action" onclick="bookmarkPost(this)"><i class="far fa-bookmark"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PAGE: ABOUT ==================== -->
+    <main class="page" id="page-about">
+        <section class="page-hero">
+            <div class="container">
+                <h1><i class="fas fa-info-circle"></i> Tentang EduInklusif</h1>
+                <p>Misi kami adalah memberikan pendidikan berkualitas untuk semua</p>
+                <div class="breadcrumb">
+                    <a href="#" onclick="showPage('home')">Beranda</a>
+                    <span>/</span>
+                    <span>Tentang</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section section-padding">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <span class="section-badge">🎯 Misi Kami</span>
+                        <h2>Pendidikan Adalah Hak Semua Orang</h2>
+                        <p>EduInklusif didirikan dengan keyakinan bahwa setiap orang berhak mendapatkan pendidikan berkualitas, tanpa memandang latar belakang, kemampuan fisik, lokasi geografis, atau kondisi ekonomi.</p>
+                        <p>Kami percaya bahwa teknologi dapat menjadi jembatan untuk meratakan akses pendidikan di seluruh Indonesia. Dengan platform ini, kami ingin memastikan bahwa tidak ada satupun pelajar yang tertinggal.</p>
+                        <div class="about-values">
+                            <div class="value-item">
+                                <i class="fas fa-universal-access"></i>
+                                <h4>Inklusif</h4>
+                                <p>Ramah untuk semua kalangan dan kemampuan</p>
+                            </div>
+                            <div class="value-item">
+                                <i class="fas fa-hand-holding-heart"></i>
+                                <h4>Gratis</h4>
+                                <p>Semua materi dapat diakses tanpa biaya</p>
+                            </div>
+                            <div class="value-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <h4>Aman</h4>
+                                <p>Lingkungan belajar yang aman dan positif</p>
+                            </div>
+                            <div class="value-item">
+                                <i class="fas fa-sync-alt"></i>
+                                <h4>Terus Update</h4>
+                                <p>Materi selalu diperbarui sesuai kurikulum terkini</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-visual">
+                        <div class="about-image">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="about-stats-float">
+                            <div class="about-stat-item">
+                                <span class="as-number">2019</span>
+                                <span class="as-label">Tahun Berdiri</span>
+                            </div>
+                            <div class="about-stat-item">
+                                <span class="as-number">34</span>
+                                <span class="as-label">Provinsi Terjangkau</span>
+                            </div>
+                            <div class="about-stat-item">
+                                <span class="as-number">15K+</span>
+                                <span class="as-label">Siswa Aktif</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Section -->
+                <div class="section-header" style="margin-top: 80px;">
+                    <span class="section-badge">👥 Tim Kami</span>
+                    <h2>Di Balik Layar</h2>
+                    <p>Tim berdedikasi yang membuat platform ini berjalan</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+                        <h3>Dr. Andi Pratama</h3>
+                        <span>Founder & CEO</span>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+                        <h3>Sari Dewi, M.Pd</h3>
+                        <span>Kepala Pendidikan</span>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+                        <h3>Rizky Hidayat</h3>
+                        <span>Lead Developer</span>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+                        <h3>Maya Putri</h3>
+                        <span>Desainer UX/UI</span>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-dribbble"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PAGE: CONTACT ==================== -->
+    <main class="page" id="page-contact">
+        <section class="page-hero">
+            <div class="container">
+                <h1><i class="fas fa-envelope"></i> Hubungi Kami</h1>
+                <p>Punya pertanyaan atau saran? Kami senang mendengar dari Anda</p>
+                <div class="breadcrumb">
+                    <a href="#" onclick="showPage('home')">Beranda</a>
+                    <span>/</span>
+                    <span>Kontak</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section section-padding">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Informasi Kontak</h3>
+                        <p>Jangan ragu untuk menghubungi kami. Tim kami siap membantu Anda.</p>
+                        <div class="contact-items">
+                            <div class="contact-item">
+                                <div class="contact-icon icon-blue"><i class="fas fa-map-marker-alt"></i></div>
+                                <div>
+                                    <h4>Alamat</h4>
+                                    <p>Jl. Pendidikan No. 123, Jakarta Selatan, Indonesia 12345</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon icon-orange"><i class="fas fa-phone"></i></div>
+                                <div>
+                                    <h4>Telepon</h4>
+                                    <p>+62 21 1234 5678</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon icon-green"><i class="fas fa-envelope"></i></div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>halo@eduinklusif.id</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon icon-purple"><i class="fas fa-clock"></i></div>
+                                <div>
+                                    <h4>Jam Operasional</h4>
+                                    <p>Senin - Jumat, 08:00 - 17:00 WIB</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-form-wrapper">
+                        <h3>Kirim Pesan</h3>
+                        <form class="contact-form" id="contactForm" onsubmit="submitContact(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nama Lengkap *</label>
+                                    <input type="text" id="contactName" placeholder="Masukkan nama lengkap" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email *</label>
+                                    <input type="email" id="contactEmail" placeholder="Masukkan email" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Subjek *</label>
+                                <select id="contactSubject" required>
+                                    <option value="">Pilih subjek</option>
+                                    <option value="pertanyaan">Pertanyaan Umum</option>
+                                    <option value="teknis">Masalah Teknis</option>
+                                    <option value="kerjasama">Kerjasama</option>
+                                    <option value="saran">Saran & Masukan</option>
+                                    <option value="lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Pesan *</label>
+                                <textarea id="contactMessage" rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg btn-full">
+                                <i class="fas fa-paper-plane"></i> Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="faq-section" style="margin-top: 80px;">
+                    <div class="section-header">
+                        <span class="section-badge">❓ FAQ</span>
+                        <h2>Pertanyaan yang Sering Diajukan</h2>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item" onclick="toggleFaq(this)">
+                            <div class="faq-question">
+                                <h3>Apakah platform ini benar-benar gratis?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Ya! Semua kursus dan materi di EduInklusif dapat diakses secara gratis. Kami percaya bahwa pendidikan berkualitas harus tersedia untuk semua orang tanpa biaya.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item" onclick="toggleFaq(this)">
+                            <div class="faq-question">
+                                <h3>Bagaimana cara mendaftar?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Cukup klik tombol "Daftar Gratis" di halaman beranda, isi data diri Anda, dan Anda sudah bisa mulai belajar. Proses pendaftaran hanya membutuhkan waktu kurang dari 2 menit.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item" onclick="toggleFaq(this)">
+                            <div class="faq-question">
+                                <h3>Apakah ada sertifikat setelah menyelesaikan kursus?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Ya! Setiap kursus yang Anda selesaikan akan memberikan sertifikat digital yang bisa diunduh dan dibagikan di profil LinkedIn atau media sosial Anda.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item" onclick="toggleFaq(this)">
+                            <div class="faq-question">
+                                <h3>Apakah platform ini ramah untuk penyandang disabilitas?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Tentu! Kami mendesain platform ini dengan standar aksesibilitas WCAG 2.1. Tersediaan fitur screen reader, subtitle, navigasi keyboard, dan mode kontras tinggi untuk memastikan semua orang bisa belajar dengan nyaman.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== MODAL: New Post ==================== -->
+    <div class="modal-overlay" id="newPostModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Buat Postingan Baru</h3>
+                <button class="modal-close" onclick="closeModal('newPostModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <form onsubmit="submitNewPost(event)">
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select id="postCategory">
+                        <option value="programming">Programming</option>
+                        <option value="math">Matematika</option>
+                        <option value="design">Desain</option>
+                        <option value="general">Umum</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Judul</label>
+                    <input type="text" id="postTitle" placeholder="Tulis judul postingan..." required>
+                </div>
+                <div class="form-group">
+                    <label>Konten</label>
+                    <textarea id="postContent" rows="4" placeholder="Tulis konten postingan..." required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('newPostModal')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Posting</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: Login ==================== -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal modal-login">
+            <div class="modal-header">
+                <h3><i class="fas fa-sign-in-alt"></i> Masuk</h3>
+                <button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="Masukkan email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label><input type="checkbox" checked> Ingat saya</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-full">Masuk</button>
+                <p class="modal-footer-text">Belum punya akun? <a href="#" onclick="switchToRegister()">Daftar di sini</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Edu<span class="highlight">Inklusif</span></span>
+                    </div>
+                    <p>Platform edukasi inklusif #1 di Indonesia. Belajar tanpa batas untuk semua kalangan.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('courses')">Kursus</a></li>
+                        <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+                        <li><a href="#" onclick="showPage('community')">Komunitas</a></li>
+                        <li><a href="#" onclick="showPage('about')">Tentang Kami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bantuan</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('contact')">Hubungi Kami</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Panduan</a></li>
+                        <li><a href="#">Aksesibilitas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="#">Kebijakan Cookie</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EduInklusif. Dibuat dengan ❤️ untuk pendidikan Indonesia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="logic.js"></script>
+</body>
+</html>
